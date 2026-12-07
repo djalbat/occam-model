@@ -42,6 +42,8 @@ function getCustomGrammarBNFFiles() { return this.entries.getCustomGrammarBNFFil
 
 function getCustomGrammarVocabularyFiles() { return this.entries.getCustomGrammarVocabularyFiles(); }
 
+function getCustomGrammarPrecedenceRelationsFile() { return this.entries.getCustomGrammarPrecedenceRelationsFile(); }
+
 const entriesMixins = {
   forEachFile,
   findFile,
@@ -63,7 +65,8 @@ const entriesMixins = {
   getDirectoryPaths,
   getDependencyNames,
   getCustomGrammarBNFFiles,
-  getCustomGrammarVocabularyFiles
+  getCustomGrammarVocabularyFiles,
+  getCustomGrammarPrecedenceRelationsFile
 };
 
 export default entriesMixins;

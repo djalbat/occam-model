@@ -5,7 +5,8 @@ import { isFilePathReadmeFilePath,
          isFilePathNominalFilePath,
          isFilePathMetaJSONFilePath,
          isFilePathCustomGrammarBNFFilePath,
-         isFilePathCustomGrammarVocabularyFilePath } from "../utilities/filePath";
+         isFilePathCustomGrammarVocabularyFilePath,
+         isFilePathCustomGrammarPrecedenceRelationsFilePath } from "../utilities/filePath";
 
 export function readmeFileFromFiles(files) {
   let readmeFile = null;
@@ -111,4 +112,21 @@ export function customGrammarVocabularyFilesFromFiles(files) {
         }, []);
 
   return customGrammarVocabularyFiles;
+}
+
+export function customGrammarPrecedenceRelationsFileFromFiles(files) {
+  let customGrammarPrecedenceRelationsFile = null;
+
+  files.someFile((file) => {
+    const filePath = file.getPath(),
+          filePathMetaJSONFilePath = isFilePathCustomGrammarPrecedenceRelationsFilePath(filePath);
+
+    if (filePathMetaJSONFilePath) {
+      customGrammarPrecedenceRelationsFile = file;  ///
+
+      return true;
+    }
+  });
+
+  return customGrammarPrecedenceRelationsFile;
 }

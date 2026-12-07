@@ -10,7 +10,8 @@ const readmeFilePathPattern = "^(?:[^\\/]+\\/){1}README\\.md$",
       customGrammarBNFFilePathPattern = "^(?:[^\\/]+\\/){1}(term|statement)\\.bnf$",
       defaultMarkdownStyleFilePathPattern = "^[^\\/]+\\/default\\.mds$",
       customGrammarVocabularyFilePathPattern = "^(?:[^\\/]+\\/){1}(type|symbol)\\.vcb$",
-      releaseFilePathPattern = `${readmeFilePathPattern}|${furtleFilePathPattern}|${nominalFilePathPattern}|${metaJSONFilePathPattern}|${customGrammarBNFFilePathPattern}|${customGrammarVocabularyFilePathPattern}`,
+      customGrammarPrecedenceRelationsFilePathPattern = "^(?:[^\\/]+\\/){1}precedence\\.rel$",
+      releaseFilePathPattern = `${readmeFilePathPattern}|${furtleFilePathPattern}|${nominalFilePathPattern}|${metaJSONFilePathPattern}|${customGrammarBNFFilePathPattern}|${customGrammarVocabularyFilePathPattern}|${customGrammarPrecedenceRelationsFilePathPattern}`,
       recognisedFilePathPattern = `${releaseFilePathPattern}|${indexJSONFilePathPattern}|${markdownFilePathPattern}|${markdownStyleFilePathPattern}`;
 
 const readmeFilePathRegularExpression = new RegExp(readmeFilePathPattern),
@@ -24,7 +25,8 @@ const readmeFilePathRegularExpression = new RegExp(readmeFilePathPattern),
       markdownStyleFilePathRegularExpression = new RegExp(markdownStyleFilePathPattern),
       customGrammarBNFFilePathRegularExpression = new RegExp(customGrammarBNFFilePathPattern),
       defaultMarkdownStyleFilePathRegularExpression = new RegExp(defaultMarkdownStyleFilePathPattern),
-      customGrammarVocabularyFilePathRegularExpression = new RegExp(customGrammarVocabularyFilePathPattern);
+      customGrammarVocabularyFilePathRegularExpression = new RegExp(customGrammarVocabularyFilePathPattern),
+      customGrammarPrecedenceRelationsFilePathRegularExpression = new RegExp(customGrammarPrecedenceRelationsFilePathPattern);
 
 export function isFilePathReadmeFilePath(filePath) { return readmeFilePathRegularExpression.test(filePath); }
 
@@ -50,6 +52,8 @@ export function isFilePathDefaultMarkdownStyleFilePath(filePath) { return defaul
 
 export function isFilePathCustomGrammarVocabularyFilePath(filePath) { return customGrammarVocabularyFilePathRegularExpression.test(filePath); }
 
+export function isFilePathCustomGrammarPrecedenceRelationsFilePath(filePath) { return customGrammarPrecedenceRelationsFilePathRegularExpression.test(filePath); }
+
 export default {
   isFilePathReadmeFilePath,
   isFilePathFurtleFilePath,
@@ -62,5 +66,6 @@ export default {
   isFilePathMarkdownStyleFilePath,
   isFilePathCustomGrammarBNFFilePath,
   isFilePathDefaultMarkdownStyleFilePath,
-  isFilePathCustomGrammarVocabularyFilePath
+  isFilePathCustomGrammarVocabularyFilePath,
+  isFilePathCustomGrammarPrecedenceRelationsFilePath
 };
