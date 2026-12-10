@@ -9,6 +9,7 @@ import bnfMixins from "./mixins/bnf";
 import filesMixins from "./mixins/files";
 import metaJSONMixins from "./mixins/metaJSON";
 import vocabularyMixins from "./mixins/vocabulary";
+import precedenceRelationsMixins from "./mixins/precedenceRelations";
 
 const { first, filter } = arrayUtilities,
       { topmostDirectoryNameFromPath } = pathUtilities;
@@ -206,5 +207,6 @@ Object.assign(Entries.prototype, bnfMixins);
 Object.assign(Entries.prototype, filesMixins);
 Object.assign(Entries.prototype, metaJSONMixins);
 Object.assign(Entries.prototype, vocabularyMixins);
+Object.assign(Entries.prototype, precedenceRelationsMixins);
 
 export default Entries;

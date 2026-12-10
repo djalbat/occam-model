@@ -28,6 +28,8 @@ function getTypeVocabulary() { return this.entries.getTypeVocabulary(); }
 
 function getSymbolVocabulary() { return this.entries.getSymbolVocabulary(); }
 
+function getPrecedenceRelations() { return this.entries.getPrecedenceRelations(); }
+
 function getMetaJSONFile() { return this.entries.getMetaJSONFile(); }
 
 function getFurtleFiles() { return this.entries.getFurtleFiles(); }
@@ -59,6 +61,7 @@ const entriesMixins = {
   getDependencies,
   getTypeVocabulary,
   getSymbolVocabulary,
+  getPrecedenceRelations,
   getMetaJSONFile,
   getFurtleFiles,
   getNominalFiles,
